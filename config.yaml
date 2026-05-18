@@ -1,0 +1,44 @@
+# config.yaml — Risk controls and execution parameters
+# All limits are enforced before order submission.
+
+execution:
+  # Simulated fill latency in milliseconds (realistic for paper trading)
+  fill_latency_ms: 50
+  # Probability that a market order gets filled (vs partial/rejected due to liquidity)
+  fill_probability: 0.92
+
+risk_controls:
+  # Maximum number of contracts per single leg
+  max_quantity_per_leg: 100
+  # Maximum number of legs in a single order
+  max_legs: 4
+  # Minimum days to expiry (orders closer than this are rejected)
+  min_days_to_expiry: 1
+  # Maximum days to expiry allowed
+  max_days_to_expiry: 365
+  # Minimum strike price allowed
+  min_strike: 1.0
+  # Allowed position sides — guards against accidental wrong-side orders
+  allowed_sides:
+    - buy
+    - sell
+
+allowed_tickers:
+  - SPY
+  - QQQ
+  - AAPL
+  - MSFT
+  - TSLA
+  - AMZN
+  - NVDA
+  - META
+  - GOOGL
+  - SPX
+  - NDX
+
+strategy_leg_counts:
+  single:      1
+  vertical:    2
+  straddle:    2
+  strangle:    2
+  iron_condor: 4
